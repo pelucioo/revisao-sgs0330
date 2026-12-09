@@ -87,6 +87,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bar div{height:14px;border-radius:3px;background:var(--water)}
 .bar .n{text-align:right;font-variant-numeric:tabular-nums}
 footer{color:var(--mut);font-size:14px}
+.fq .opts button{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:19px}
+.fq .tp{display:inline-block;font-size:13px;font-weight:700;color:var(--soilD);background:color-mix(in srgb,var(--clay) 25%,var(--bg));border-radius:4px;padding:3px 8px;margin-bottom:6px}
+.fbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.fbar button{all:unset;cursor:pointer;min-height:44px;box-sizing:border-box;padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;font-weight:600;font-size:15px}
+.fbar button[aria-pressed=true]{background:var(--soil);border-color:var(--soil);color:#fff}
+.fbar button:focus-visible{outline:3px solid var(--water);outline-offset:2px}
 .atr{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start;margin:8px 0 18px}
 @media(max-width:760px){.atr{grid-template-columns:minmax(0,1fr)}}
 .atr svg{width:100%;height:auto;background:var(--pan);border:1px solid var(--line);border-radius:12px;display:block}
@@ -133,7 +139,7 @@ footer{color:var(--mut);font-size:14px}
 </div></header>
 
 <nav><div class="scroll">
-<a href="#indices">Índices físicos</a><a href="#compactacao">Compactação</a><a href="#proctor">Ensaio de Proctor</a><a href="#permeabilidade">Permeabilidade</a><a href="#quimica1">Química 1</a><a href="#quimica2">Química 2</a><a href="#viagem">Viagem: aterro</a><a href="#formulas">Fórmulas</a><a href="#exercicios">Exercícios</a><a href="#treino">Treino</a><a href="#quiz">Quiz</a>
+<a href="#indices">Índices físicos</a><a href="#compactacao">Compactação</a><a href="#proctor">Ensaio de Proctor</a><a href="#permeabilidade">Permeabilidade</a><a href="#quimica1">Química 1</a><a href="#quimica2">Química 2</a><a href="#viagem">Viagem: aterro</a><a href="#formulas">Fórmulas</a><a href="#exercicios">Exercícios</a><a href="#treino">Treino</a><a href="#quizf">Quiz de fórmulas</a><a href="#quiz">Quiz</a>
 </div></nav>
 
 <section class="band" id="indices"><div class="in">
@@ -564,6 +570,14 @@ footer{color:var(--mut);font-size:14px}
 <div id="tr"></div>
 </div></section>
 
+<section class="band" id="quizf"><div class="in">
+<h2>Quiz de fórmulas: o que eu quero calcular, qual fórmula uso?</h2>
+<p class="lead">Cada questão diz o que você precisa medir. Escolha a fórmula. As alternativas mudam de ordem a cada rodada, para você não decorar a posição.</p>
+<div class="fbar" id="fbar"></div>
+<div class="quiz fq" id="fqz"></div>
+<div class="score"><span id="fsc"></span><button id="frs" type="button">Nova rodada</button></div>
+</div></section>
+
 <section class="band" id="quiz"><div class="in">
 <h2>Quiz: 34 questões</h2>
 <p class="lead">Escolha uma alternativa; a correção e a explicação aparecem na hora.</p>
@@ -665,6 +679,50 @@ const FX=[
 [['SB = K + Ca + Mg + Na','CTCef = SB + Al','CTC = SB + (H + Al)','V% = 100·SB/CTC'],['pH > PCZ → carga −','pH < PCZ → carga +'],['SE = 3,67·V/m','CTC = V·C·100/m'],['SB = K + Ca + Mg + Na','CTCef = SB + Al','CTC = SB + (H + Al)','V% = 100·SB/CTC'],['Si⁴⁺ → Al³⁺ ⇒ carga −1 permanente'],['SE = 3,67·V/m','CTC = V·C·100/m']]];
 const fxh=(a,b)=>`<div class="fxs" aria-label="Fórmulas">${FX[a][b].map(f=>`<span>${f}</span>`).join('')}</div>`;
 document.getElementById('tr').innerHTML=TR.map((t,a)=>`<h3>${t[0]}</h3><div class="tr"><div><h4>Resolvidas</h4>${t[1].map((q,i)=>`<div class="tq"><p><span class="tn">${i+1}.</span>${q[0]}</p>${fxh(a,i)}<div class="sol">${q[1]}</div></div>`).join('')}</div><div><h4>Para você</h4>${t[2].map((q,i)=>`<div class="tq"><p><span class="tn">${i+4}.</span>${q[0]}</p>${fxh(a,i+3)}<details><summary>Ver resposta</summary><div class="sol">${q[1]}</div></details></div>`).join('')}</div></div>`).join('');
+
+const FQ=[
+['Índices físicos','Quero a umidade (teor de água) de uma amostra.',['w = Mw/Ms','w = Mw/M','w = Vw/Vv','w = Ms/V'],'Massa de água dividida pela massa de <b>sólidos</b>, não pela massa total.'],
+['Índices físicos','Pesei a amostra úmida (M) e depois seca em estufa (Ms). Qual a umidade?',['w = (M − Ms)/Ms × 100','w = (M − Ms)/M × 100','w = Ms/M × 100','w = (M + Ms)/Ms × 100'],'A água é M − Ms, e divide pela massa <b>seca</b>.'],
+['Índices físicos','Tenho ρ e w e quero a massa específica seca.',['ρd = ρ/(1 + w)','ρd = ρ·(1 + w)','ρd = ρ/w','ρd = Ms/Vs'],'Tirar a água: divide por (1 + w). Ms/Vs é ρs, a dos sólidos.'],
+['Índices físicos','Tenho ρs e ρd e quero o índice de vazios.',['e = ρs/ρd − 1','e = ρd/ρs − 1','e = Vv/V','e = n/(1 + n)'],'e = Vv/Vs; com massas específicas fica ρs/ρd − 1. Vv/V é a porosidade.'],
+['Índices físicos','Tenho o índice de vazios e quero a porosidade.',['n = e/(1 + e)','n = e/(1 − e)','n = (1 + e)/e','n = Vv/Vs'],'n = Vv/V. Com Vs = 1, V = 1 + e, então n = e/(1 + e).'],
+['Índices físicos','Quero o grau de saturação e conheço w, ρs e e.',['Sr = w·ρs/(e·ρw)','Sr = e·ρw/(w·ρs)','Sr = Vv/Vw','Sr = w·e/ρs'],'Vem de Sr·e = w·ρs/ρw. Pela definição, Sr = Vw/Vv (e não Vv/Vw).'],
+['Índices físicos','Quero passar a massa específica (g/cm³) para peso específico (kN/m³).',['γ = 10·ρ','γ = ρ/10','γ = 1000·ρ','γ = ρ/100'],'g/cm³ × 10 = kN/m³. × 1000 dá kg/m³; kg/m³ ÷ 100 dá kN/m³.'],
+['Compactação','No Proctor, quero a massa de solo compactado dentro do cilindro.',['M = Mt − Mcil','M = Mt + Mcil','M = Mt/(1 + w)','M = Mcil − Mt'],'Pesa o conjunto e tira a tara do cilindro. Mt/(1 + w) já seria a massa seca.'],
+['Compactação','Quero traçar a curva teórica de saturação (Sr = 100%).',['ρd = ρs·ρw/(ρw + w·ρs)','ρd = ρs/(1 + w)','ρd = ρ/(1 + w)','ρd = ρs·w/(ρw + ρs)'],'Também se escreve ρs/(1 + w·ρs/ρw). Nenhum ponto do ensaio pode ficar acima dela.'],
+['Compactação','Quero a energia específica de compactação do ensaio.',['E = P·h·N·n/V','E = P·h/V','E = P·V/(h·N)','E = N·n/(P·V)'],'Peso do soquete × altura de queda × golpes por camada × camadas ÷ volume do molde. Proctor Normal: P = 2,5 kgf, h = 30,5 cm, N = 26, n = 3, V = 1000 cm³ (≈ 583 kJ/m³).'],
+['Permeabilidade','Quero a vazão que passa pela amostra.',['Q = V/t','Q = V·t','Q = k·A','Q = h/L'],'Volume coletado dividido pelo tempo.'],
+['Permeabilidade','Quero a velocidade aparente de descarga.',['v = Q/A = k·i','v = Q·A','v = k/i','v = L/t'],'Darcy dividido pela área: Q = k·i·A, então v = k·i.'],
+['Permeabilidade','Quero relacionar a condutividade hidráulica K com a permeabilidade intrínseca do meio.',['K = kint·ρw·g/μ','K = kint·μ/(ρw·g)','K = kint/μ','K = ρw·g·μ/kint'],'kint (cm²) é só do meio poroso; K depende também do fluido (ρw, μ). g = 981 cm/s².'],
+['Permeabilidade','Quero o gradiente hidráulico.',['i = h/L','i = L/h','i = h·L','i = Q/A'],'Perda de carga dividida pelo comprimento da amostra (adimensional).'],
+['Permeabilidade','Quero o k de uma areia (ensaio de carga constante).',['k = Q/(i·A)','k = 2,3·a·L/(A·t)·log(hi/hf)','k = i·A/Q','k = Q·i/A'],'Lei de Darcy: Q = k·i·A. Também se escreve k = V·L/(h·A·t).'],
+['Permeabilidade','Quero o k de uma argila (ensaio de carga variável).',['k = 2,3·a·L/(A·t)·log(hi/hf)','k = Q/(i·A)','k = 2,3·A·L/(a·t)·log(hf/hi)','k = a·L/(A·t)'],'a = área da bureta (pequena), A = área da amostra. log de hi/hf, com o 2,3.'],
+['Permeabilidade','O ensaio foi feito a 25 °C e quero o k a 20 °C.',['k20 = kT·μT/μ20','k20 = kT·μ20/μT','k20 = kT·T/20','k20 = kT − μT'],'Multiplica pela razão das viscosidades, a do ensaio sobre a de 20 °C (0,01005 P).'],
+['Permeabilidade','Quero a umidade volumétrica θ e conheço ρd e w.',['θ = ρd·w/ρw','θ = w/ρd','θ = ρ·w','θ = Vv/V'],'θ = Va/Vt. Vv/V é a porosidade.'],
+['Permeabilidade','Quero o potencial total da água no solo.',['Ψt = Ψg + Ψm + Ψp + Ψo','Ψt = Ψg − Ψm','Ψt = Ψm·Ψp','Ψt = Ψo/Ψg'],'Soma dos potenciais gravitacional, matricial, de pressão e osmótico.'],
+['Química','Sei o pH e quero a concentração de H⁺.',['[H⁺] = 10^(−pH)','[H⁺] = −log(pH)','[H⁺] = 10^pH','[H⁺] = pH/14'],'pH = −log[H⁺], então [H⁺] = 10 elevado a −pH.'],
+['Química','Quero saber se o saldo de cargas do solo é positivo ou negativo.',['ΔpH = pH KCl − pH H₂O','ΔpH = pH H₂O − pH CaCl₂','ΔpH = pH − PCZ','ΔpH = pH KCl + pH H₂O'],'ΔpH negativo → carga líquida negativa; positivo → positiva.'],
+['Química','Quero a soma de bases.',['SB = K + Ca + Mg + Na','SB = Ca + Mg + Al','SB = K + Ca + Mg + Na + Al','SB = H + Al'],'Só os cátions básicos; Al e H são acidez.'],
+['Química','Quero a CTC efetiva (no pH atual do solo).',['CTCef = SB + Al','CTCef = SB + (H + Al)','CTCef = 100·SB/CTC','CTCef = SB − Al'],'SB + (H + Al) é a CTC total, a pH 7.'],
+['Química','Quero a CTC total (a pH 7).',['CTC = SB + (H + Al)','CTC = SB + Al','CTC = SB + H + Al + Al','CTC = 100·SB/V%'],'"H + Al" já inclui o Al; não some de novo.'],
+['Química','Quero a saturação por bases.',['V% = 100·SB/CTC pH7','V% = 100·SB/CTCef','V% = 100·Al/CTC','V% = SB/(H + Al)'],'Usa a CTC total, a pH 7.'],
+['Química','Quero o teor de matéria orgânica por queima em mufla.',['MOS% = (mₑ − mₘ)/mₑ × 100','MOS% = (mᵢ − mₑ)/mₑ × 100','MOS% = (mₑ − mₘ)/mᵢ × 100','MOS% = mₘ/mₑ × 100'],'mₑ = após estufa, mₘ = após mufla. (mᵢ − mₑ)/mₑ é a umidade.'],
+['Química','Quero o teor de matéria orgânica em g/kg.',['MOS = (mₑ − mₘ)/mₑ × 1000','MOS = (mₑ − mₘ)/mₑ × 100','MOS = (mₑ − mₘ) × 1000','MOS = mₘ/mₑ × 1000'],'Mesma conta da %, trocando × 100 por × 1000. Mufla a 440 ± 5 °C.'],
+['Química','Quero a normalidade da solução de azul de metileno (1,5 g/L).',['C = 1,5/319,9 ≈ 0,00469 N','C = 319,9/1,5','C = 1,5 × 319,9','C = 1,5/100'],'Concentração (g/L) ÷ massa molar equivalente (319,9 g/eq).'],
+['Química','Quero a superfície específica pelo azul de metileno.',['SE = 3,67·V/m','SE = V·C·100/m','SE = m/(3,67·V)','SE = 3,67·m/V'],'V = mL de azul gasto, m = g de solo; resultado em m²/g.'],
+['Química','Quero a CTC pelo azul de metileno.',['CTC = V·C·100/m','CTC = 3,67·V/m','CTC = m·C/V','CTC = V·100/(C·m)'],'C = normalidade do azul (≈ 0,00469 N para 1,5 g/L); resultado em cmolc/kg.']];
+const FT=['Todos','Índices físicos','Compactação','Permeabilidade','Química'];
+let ft='Todos',fa={},ford=[];
+const fbar=document.getElementById('fbar'),fqz=document.getElementById('fqz'),fsc=document.getElementById('fsc');
+const shuf=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const fdraw=()=>{fbar.innerHTML=FT.map(t=>`<button type="button" aria-pressed="${t===ft}" data-t="${t}">${t}</button>`).join('');
+const list=FQ.map((q,i)=>i).filter(i=>ft==='Todos'||FQ[i][0]===ft);fa={};ford={};
+fqz.innerHTML=list.map((i,n)=>{const o=shuf([0,1,2,3]);ford[i]=o;return `<div class="q" id="fq${i}"><span class="tp">${FQ[i][0]}</span><p>${n+1}. ${FQ[i][1]}</p><div class="opts">${o.map((k,j)=>`<button type="button" data-q="${i}" data-k="${k}">${'abcd'[j]}) ${FQ[i][2][k]}</button>`).join('')}</div><div class="why">${FQ[i][3]}</div></div>`}).join('');ftally(list.length)};
+const ftally=t=>{const n=Object.keys(fa).length,ok=Object.values(fa).filter(Boolean).length,tot=t??fqz.querySelectorAll('.q').length;fsc.textContent=n?`${ok} acertos em ${n} respondidas de ${tot}`:`0 de ${tot} respondidas`};
+fbar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ft=b.dataset.t;fdraw()});
+fqz.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.q,k=+b.dataset.k;if(i in fa)return;fa[i]=k===0;const box=document.getElementById('fq'+i);box.classList.add('done');box.querySelectorAll('button').forEach(x=>{const xk=+x.dataset.k;if(xk===0)x.classList.add('right');else if(x===b)x.classList.add('wrong')});ftally()});
+document.getElementById('frs').addEventListener('click',()=>{fdraw();document.getElementById('quizf').scrollIntoView()});
+fdraw();
 
 const ES=[['1,13',27,35,'0,9'],['1,26',13,44,'2,4'],['1,38',4,49,'4,1']];
 document.getElementById('estados').innerHTML='<div class="scroll"><table><thead><tr><th class="n">Densidade (g/cm³)</th><th>Poros: <span style="color:var(--water)">macro</span> e <span style="color:var(--clay)">micro</span></th><th class="n">Macro</th><th class="n">Micro</th><th class="n">RP (MPa)</th></tr></thead><tbody>'+ES.map(e=>`<tr><td class="n"><b>${e[0]}</b></td><td style="min-width:120px"><div style="display:flex;height:14px;border-radius:3px;overflow:hidden;background:var(--line)"><div style="width:${e[1]/70*100}%;background:var(--water)"></div><div style="width:${e[2]/70*100}%;background:var(--clay)"></div></div></td><td class="n">${e[1]}%</td><td class="n">${e[2]}%</td><td class="n"><b>${e[3]}</b></td></tr>`).join('')+'</tbody></table></div>';

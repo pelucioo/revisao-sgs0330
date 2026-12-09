@@ -49,7 +49,7 @@ section{border-bottom:1px solid var(--line)}
 .box h3{margin-top:0}
 .key{border:1px solid color-mix(in srgb,var(--clay) 55%,var(--line));background:color-mix(in srgb,var(--clay) 12%,var(--bg));padding:14px 18px;border-radius:10px;margin:14px 0;max-width:76ch}
 .key b{color:var(--soil)}
-.f{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:19px;background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:8px 12px;display:inline-block;margin:4px 0;white-space:nowrap}
+.f{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:19px;background:color-mix(in srgb,var(--clay) 20%,var(--bg));border:1.5px solid var(--clay);border-radius:8px;padding:8px 12px;display:inline-block;margin:4px 0;white-space:nowrap}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0 14px}
 th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -97,10 +97,12 @@ footer{color:var(--mut);font-size:14px}
 .tq summary{cursor:pointer;font-weight:700;color:var(--soil);min-height:44px;display:flex;align-items:center}
 .tq summary:focus-visible{outline:3px solid var(--water);outline-offset:2px}
 .tq details .sol{border-top:1px dashed var(--line);padding-top:8px}
+.fxs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.fxs span{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:18px;background:color-mix(in srgb,var(--clay) 20%,var(--bg));border:1.5px solid var(--clay);border-radius:6px;padding:4px 12px;white-space:nowrap}
 .tn{display:inline-block;font-family:Archivo,sans-serif;font-weight:800;color:var(--soil);margin-right:6px}
 .ix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(max-width:520px){.ix{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.ix div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.ix div{background:color-mix(in srgb,var(--clay) 16%,var(--bg));border:1.5px solid var(--clay);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .ix small{font-size:14px;color:var(--mut);line-height:1.25}
 .eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:21px;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}
@@ -554,7 +556,14 @@ const TR=[
 ['Análise (cmolc/dm³): K 0,15; Ca 1,2; Mg 0,4; Na 0,05; Al 1,0; H + Al 6,2. Calcule SB, CTC efetiva, CTC total e V%.','SB = <b>1,80</b>. CTC efetiva = <b>2,80</b>. CTC total = <b>8,00</b>. V% = <b>22,5%</b>: solo pobre em bases e com muito Al.'],
 ['Num tetraedro, um Si⁴⁺ é trocado por Al³⁺. Que carga surge, de que tipo, em que argila, e ela muda com a calagem?','Carga <b>−1</b>, <b>permanente</b> (substituição isomórfica na gênese), típica de argilas <b>2:1</b>. <b>Não</b> muda com o pH, então a calagem não a altera.'],
 ['1,5 g de solo gastaram 30 mL de azul de metileno (C = 0,00469 N). Calcule SE e CTC.','SE = 3,67 × 30/1,5 = <b>73,4 m²/g</b>. CTC = 30 × 0,00469 × 100/1,5 = <b>9,4 cmolc/kg</b>.']]]];
-document.getElementById('tr').innerHTML=TR.map(t=>`<h3>${t[0]}</h3><div class="tr"><div><h4>Resolvidas</h4>${t[1].map((q,i)=>`<div class="tq"><p><span class="tn">${i+1}.</span>${q[0]}</p><div class="sol">${q[1]}</div></div>`).join('')}</div><div><h4>Para você</h4>${t[2].map((q,i)=>`<div class="tq"><p><span class="tn">${i+4}.</span>${q[0]}</p><details><summary>Ver resposta</summary><div class="sol">${q[1]}</div></details></div>`).join('')}</div></div>`).join('');
+const FX=[
+[['w = Mw/Ms','ρ = M/V','ρd = Ms/V','e = ρs/ρd − 1','n = e/(1 + e)','Sr = w·ρs/(e·ρw)'],['ρd = ρs/(1 + e)','Sr = w·ρs/(e·ρw)','ρ = ρd·(1 + w)','γ = 10·ρ'],['ρsat = (ρs + e·ρw)/(1 + e)'],['w = Mw/Ms','ρd = Ms/V','e = ρs/ρd − 1','n = e/(1 + e)','Sr = w·ρs/(e·ρw)'],['e = ρs/ρd − 1','w = Sr·e·ρw/ρs'],['γ = 10·ρ','ρd = ρ/(1 + w)','kg/m³ = g/cm³ × 1000']],
+[['M = Mt − Mcil','ρ = M/V','ρd = ρ/(1 + w)'],['e = ρs/ρd − 1','Sr = w·ρs/(e·ρw)'],['E = M·g·h·N·n/V'],['Mw = (solo+tara) − (sólidos+tara)','Ms = (sólidos+tara) − tara','w = Mw/Ms'],['ρ = (Mt − Mcil)/V','ρd = ρ/(1 + w)'],['ρd = ρs·ρw·Sr/(ρw·Sr + ρs·w)']],
+[['Q = V/t','i = h/L','k = Q/(i·A)'],['k = 2,3·a·L/(A·t)·log(hi/hf)'],['k20 = kT·μT/μ20'],['Q = V/t','i = h/L','k = Q/(i·A)'],['k = 2,3·a·L/(A·t)·log(hi/hf)'],['k20 = kT·μT/μ20','θ = ρd·w/ρw']],
+[['[H⁺] = 10^(−pH)','razão = 10^ΔpH'],['ΔpH = pH KCl − pH H₂O'],['w = (mᵢ − mₑ)/mₑ × 100','MOS% = (mₑ − mₘ)/mₑ × 100'],['razão = 10^ΔpH'],['O₂ → NO₃⁻ → MnO₂ → Fe(OH)₃ → SO₄²⁻ → CO₂'],['w = (mᵢ − mₑ)/mₑ × 100','MOS% = (mₑ − mₘ)/mₑ × 100','g/kg = % × 10']],
+[['SB = K + Ca + Mg + Na','CTCef = SB + Al','CTC = SB + (H + Al)','V% = 100·SB/CTC'],['pH > PCZ → carga −','pH < PCZ → carga +'],['SE = 3,67·V/m','CTC = V·C·100/m'],['SB = K + Ca + Mg + Na','CTCef = SB + Al','CTC = SB + (H + Al)','V% = 100·SB/CTC'],['Si⁴⁺ → Al³⁺ ⇒ carga −1 permanente'],['SE = 3,67·V/m','CTC = V·C·100/m']]];
+const fxh=(a,b)=>`<div class="fxs" aria-label="Fórmulas">${FX[a][b].map(f=>`<span>${f}</span>`).join('')}</div>`;
+document.getElementById('tr').innerHTML=TR.map((t,a)=>`<h3>${t[0]}</h3><div class="tr"><div><h4>Resolvidas</h4>${t[1].map((q,i)=>`<div class="tq"><p><span class="tn">${i+1}.</span>${q[0]}</p>${fxh(a,i)}<div class="sol">${q[1]}</div></div>`).join('')}</div><div><h4>Para você</h4>${t[2].map((q,i)=>`<div class="tq"><p><span class="tn">${i+4}.</span>${q[0]}</p>${fxh(a,i+3)}<details><summary>Ver resposta</summary><div class="sol">${q[1]}</div></details></div>`).join('')}</div></div>`).join('');
 
 const ES=[['1,13',27,35,'0,9'],['1,26',13,44,'2,4'],['1,38',4,49,'4,1']];
 document.getElementById('estados').innerHTML='<div class="scroll"><table><thead><tr><th class="n">Densidade (g/cm³)</th><th>Poros: <span style="color:var(--water)">macro</span> e <span style="color:var(--clay)">micro</span></th><th class="n">Macro</th><th class="n">Micro</th><th class="n">RP (MPa)</th></tr></thead><tbody>'+ES.map(e=>`<tr><td class="n"><b>${e[0]}</b></td><td style="min-width:120px"><div style="display:flex;height:14px;border-radius:3px;overflow:hidden;background:var(--line)"><div style="width:${e[1]/70*100}%;background:var(--water)"></div><div style="width:${e[2]/70*100}%;background:var(--clay)"></div></div></td><td class="n">${e[1]}%</td><td class="n">${e[2]}%</td><td class="n"><b>${e[3]}</b></td></tr>`).join('')+'</tbody></table></div>';

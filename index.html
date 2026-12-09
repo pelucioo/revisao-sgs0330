@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Revisão SGS-0330</title>
-<meta name="claude:search" content="Material de revisão para prova de Geologia e Solos II: compactação (ensaio de Proctor), permeabilidade, e propriedades químicas do solo (pH, redox, matéria orgânica, coloides, cargas e PCZ). Traz resumos por tema, uma curva de compactação interativa, quadro de fórmulas, exercícios resolvidos e um quiz de múltipla escolha com correção. Parece um caderno de estudo ou resumão de véspera.">
+<meta name="claude:search" content="Material de revisão para prova de Geologia e Solos II: compactação (ensaio de Proctor), permeabilidade, e propriedades químicas do solo (pH, redox, matéria orgânica, coloides, cargas, PCZ, CTC e V%). Traz resumos por tema, uma curva de compactação interativa, quadro de fórmulas, exercícios resolvidos e um quiz de múltipla escolha com correção. Parece um caderno de estudo ou resumão de véspera.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -90,7 +90,7 @@ footer{color:var(--mut);font-size:14px}
 <body>
 <header class="band"><div class="in">
 <h1>Revisão para a prova de Geologia e Solos II</h1>
-<p>Tudo das aulas de Compactação, Permeabilidade e Propriedades Químicas 1 e 2, mais o capítulo 9 do Nogueira (2005). Resumo, fórmulas, contas resolvidas e um quiz no final.</p>
+<p>Tudo das aulas de Compactação, Permeabilidade e Propriedades Químicas 1 e 2, o capítulo 9 do Nogueira (2005) e o Resumo P2. Resumo, fórmulas, contas resolvidas e um quiz no final.</p>
 <div class="chips"><span>Compactação</span><span>Ensaio de Proctor</span><span>Permeabilidade</span><span>pH e redox</span><span>Matéria orgânica</span><span>Coloides e cargas</span><span>PCZ</span></div>
 </div></header>
 
@@ -124,6 +124,42 @@ footer{color:var(--mut);font-size:14px}
 <h3>Usos em engenharia ambiental</h3>
 <p>Barreiras de baixa permeabilidade (liners de aterro), dutos enterrados, pátios, estradas secundárias, uso agrícola, revegetação e avaliação de áreas degradadas.</p>
 <p><b>Coesão</b>: atração das partículas entre si. <b>Adesão</b>: atração das partículas por outro corpo (ex.: água, ferramenta).</p>
+</div>
+</div>
+
+<h3>Estado de compactação: o que muda quando a densidade sobe</h3>
+<div id="estados"></div>
+<p style="font-size:15px;color:var(--mut)">Três estados do mesmo solo, do resumo da P2. Os macroporos somem e os microporos aumentam; a resistência à penetração (RP) quase quintuplica. Por isso a retenção de água pode até subir, mas a água fica presa em microporos e fica menos disponível para as raízes.</p>
+
+<h3>Umidade, consistência e risco de compactação</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Estado do solo</th><th>Consistência</th><th>Resistência e suporte</th><th>Risco de compactação</th><th>Energia para preparo</th></tr></thead>
+<tbody>
+<tr><td data-l="Estado">Seco (perto do LC)</td><td data-l="Consistência">dura</td><td data-l="Resistência">alta, bom suporte de carga</td><td data-l="Risco">baixo</td><td data-l="Energia" class="n">76 kW/m</td></tr>
+<tr><td data-l="Estado">Úmido a molhado (perto do LP)</td><td data-l="Consistência">friável a plástica</td><td data-l="Resistência">reduzida a média</td><td data-l="Risco">menor; umidade ideal para o preparo</td><td data-l="Energia" class="n">35 kW/m</td></tr>
+<tr><td data-l="Estado">Muito molhado a saturado (perto do LL)</td><td data-l="Consistência">plástica a viscosa</td><td data-l="Resistência">muito baixa</td><td data-l="Risco"><b>elevado</b>: o tráfego repetido compacta</td><td data-l="Energia">a menor</td></tr>
+</tbody></table></div>
+<p>Do seco ao saturado, a <b>coesão diminui</b>; a <b>adesão aumenta</b> e depois cai quando o solo está muito saturado. Limites de consistência: LC (contração), LP (plasticidade), LL (liquidez).</p>
+
+<div class="g2">
+<div>
+<h3>Como cada fator mexe na resistência à penetração</h3>
+<ul>
+<li><b>Umidade</b>: solo mais seco → RP maior.</li>
+<li><b>Textura</b>: arenoso → menos coesivo, RP menor; argiloso → RP maior, principalmente seco.</li>
+<li><b>Mineralogia</b>: argilas expansivas (esmectita) endurecem secas e amolecem úmidas.</li>
+<li><b>Densidade</b>: mais densa → menos poros → RP maior.</li>
+<li><b>Matéria orgânica</b>: <b>reduz</b> a RP (agrega, retém água, melhora a porosidade).</li>
+</ul>
+<h3>Prevenção e correção</h3>
+<p>Manejo da fertilidade, aumento da MO, rotação de culturas, menos operações de preparo (plantio direto, SPD), manejo da água, <b>evitar tráfego com o solo muito úmido</b>, escarificadores e subsoladores.</p>
+</div>
+<div>
+<h3>Compactação: degradação ou solução?</h3>
+<p><b>Degradação</b> quando é descontrolada onde o solo precisa estar aerado e permeável: menos infiltração e drenagem, raízes rasas, menos O₂ e vida microbiana, mais escoamento e erosão. Na agricultura vem do maquinário pesado (café, milho, soja).</p>
+<p><b>Solução</b> em engenharia: mais capacidade de carga, menos recalque e deformação, mais resistência ao cisalhamento (taludes e encostas) e menos permeabilidade (barragens, base de aterro sanitário).</p>
+<h3>Índices físicos</h3>
+<p class="f">e = Vv/Vs &nbsp; n = Vv/V &nbsp; S = Vw/Vv &nbsp; w = Mw/Ms</p>
 </div>
 </div>
 </div></section>
@@ -164,6 +200,14 @@ footer{color:var(--mut);font-size:14px}
 </ol>
 <div class="key"><b>Com reuso × sem reuso.</b> Com reuso: uma única amostra é compactada, destorroada e recebe mais água para o ponto seguinte. Sem reuso: uma amostra nova por ponto. O sem reuso é preferível (com reuso há quebra de grãos e perda de material).</div>
 <p>Tipos de ensaio: de laboratório (Proctor Normal, Modificado, CBR, MCV, vibração) e de campo.</p>
+<p style="font-size:15px;color:var(--mut)">O resumo da P2 descreve o reuso camada a camada e diz que ele é mais indicado para argilas. Use a definição do Nogueira acima (reuso entre <i>pontos</i> da curva), que é a referência da disciplina.</p>
+<h3>O que muda a forma da curva</h3>
+<ul>
+<li><b>Arenosos</b>: w<sub>ót</sub> menor e ρ<sub>d,máx</sub> maior (menos coesão e retenção de água). <b>Argilosos</b>: w<sub>ót</sub> maior e ρ<sub>d,máx</sub> menor.</li>
+<li>Argilas expansivas (montmorilonita) retêm mais água e achatam a curva.</li>
+<li>Muita <b>matéria orgânica</b> → ρd mais baixa (a MO é leve e atrapalha o arranjo).</li>
+<li>Compactar <b>a seco</b> (à esquerda do ótimo): pouca coesão entre partículas, ρd menor. Compactar <b>a úmido</b> (à direita): menor resistência e maior compressibilidade.</li>
+</ul>
 </div>
 </div>
 </div></section>
@@ -216,7 +260,34 @@ footer{color:var(--mut);font-size:14px}
 <p class="f">k = 2,3 · (a·L)/(A·t) · log(h<sub>i</sub>/h<sub>f</sub>)</p>
 </div>
 </div>
-<p style="margin-top:14px">Cuidados no ensaio: testar vazamentos, garantir a <b>saturação</b> do corpo de prova, escolher a carga hidráulica, registrar a temperatura.</p>
+<p style="margin-top:14px">Cuidados no ensaio: testar vazamentos, garantir a <b>saturação</b> do corpo de prova, escolher a carga hidráulica, registrar a temperatura. Viscosidade da água a 20 °C: μ₂₀ = 0,01005 P (1,005 mPa·s).</p>
+<p>Como obter k: por <b>correlação com índices físicos</b> (textura, porosidade, e, densidade; útil quando não dá para medir, mas pouco preciso) ou por <b>medida direta em laboratório</b> com permeâmetro (mais confiável).</p>
+
+<div class="g2">
+<div>
+<h3>Por que a água no solo importa</h3>
+<ul>
+<li><b>Lixiviação</b>: nutrientes descem com a água e saem do alcance das raízes; pior em solos muito permeáveis e com pouca retenção.</li>
+<li><b>Escoamento superficial</b>: o excesso escorre, causa erosão e perda de nutrientes.</li>
+<li><b>Evapotranspiração</b>: evaporação + transpiração; entra no balanço hídrico.</li>
+<li><b>Equilíbrio ar/água</b> nos poros: respiração das raízes e dos organismos.</li>
+<li><b>Temperatura</b>: a água tem alta capacidade térmica; solo úmido aquece e esfria devagar.</li>
+<li><b>Metabolismo</b> dos organismos e <b>armazenamento</b> de água para as plantas.</li>
+</ul>
+<h3>Porosidade real × idealizada</h3>
+<p><b>Real</b>: poros irregulares, nem todos ligados, macro e microporos; medida em laboratório. <b>Idealizada</b>: modelo teórico com poros esféricos ou cilíndricos, uniformes e todos conectados; facilita a conta, mas não é o solo real.</p>
+</div>
+<div>
+<h3>Como o solo segura a água</h3>
+<ul>
+<li><b>Coesão</b> (da água): atração entre moléculas de água, por pontes de hidrogênio.</li>
+<li><b>Adesão</b>: atração da água pela superfície das partículas, forte em argila e MO.</li>
+<li><b>Adsorção</b>: água, nutrientes (K⁺, Ca²⁺, Mg²⁺) e contaminantes presos à superfície carregada; reduz lixiviação, mas pode acumular poluentes.</li>
+<li><b>Capilaridade</b>: coesão + adesão fazem a água subir contra a gravidade. Poros finos → capilaridade maior (argila sobe mais que areia).</li>
+</ul>
+<p>Arenoso: poros grandes, retém pouco. Argiloso: poros pequenos e alta adsorção, retém muito. Na curva de retenção, argila e MO seguram mais água em tensões altas; solo bem estruturado retém mais em tensões intermediárias.</p>
+</div>
+</div>
 </div></section>
 
 <section class="band" id="quimica1"><div class="in">
@@ -231,7 +302,7 @@ footer{color:var(--mut);font-size:14px}
 <thead><tr><th>Método</th><th>Uso</th><th>Observação</th></tr></thead>
 <tbody>
 <tr><td data-l="Método">pH em H₂O</td><td data-l="Uso">referência</td><td data-l="Obs.">o mais alto</td></tr>
-<tr><td data-l="Método">pH em CaCl₂ 0,01 mol/L</td><td data-l="Uso">fertilidade</td><td data-l="Obs.">leitura estabiliza rápido; correlaciona melhor com as plantas; pH<sub>H₂O</sub> &gt; pH<sub>CaCl₂</sub></td></tr>
+<tr><td data-l="Método">pH em CaCl₂ 0,01 mol/L</td><td data-l="Uso">fertilidade</td><td data-l="Obs.">leitura estabiliza rápido; correlaciona melhor com as plantas. O slide e o resumo escrevem pH<sub>H₂O</sub> &lt; pH<sub>CaCl₂</sub>; na prática o pH em CaCl₂ costuma sair cerca de 0,5 a 0,6 <i>menor</i>, porque o Ca²⁺ desloca H⁺ e Al³⁺ para a solução</td></tr>
 <tr><td data-l="Método">pH em KCl 1 mol/L</td><td data-l="Uso">classificação</td><td data-l="Obs.">usado no ΔpH</td></tr>
 </tbody></table></div>
 <p class="f">ΔpH = pH<sub>KCl</sub> − pH<sub>H₂O</sub></p>
@@ -268,6 +339,10 @@ footer{color:var(--mut);font-size:14px}
 <h3>Intemperismo</h3>
 <p>Começa com a exposição da rocha: <b>desagregação</b> (física) e <b>decomposição</b> (química). Analogia do café: água + feldspato → caulinita + íons dissolvidos, como água + pó → café.</p>
 <p><b>Série de Goldich</b>: quanto mais cedo o mineral cristaliza, menos estável e mais suscetível ao intemperismo (olivina é a primeira a sumir; <b>quartzo</b> fica como mineral primário residual).</p>
+<p><b>Série de Bowen</b> (ordem de cristalização; os primeiros são os menos estáveis na superfície):</p>
+<div class="seq"><span>olivina</span><i>›</i><span>piroxênios</span><i>›</i><span>anfibólio</span><i>›</i><span>biotita</span><i>›</i><span>K-feldspato</span><i>›</i><span>muscovita</span><i>›</i><span>quartzo</span></div>
+<p style="font-size:15px">Ramo contínuo: plagioclásio cálcico (anortita) › sódico (albita) › K-feldspato › muscovita › quartzo. Estabilidade do menos ao mais estável: halita › calcita › olivina › anortita › piroxênio › anfibólio › albita › biotita › ortoclásio › muscovita › argilominerais › quartzo › hidróxidos de Al › óxidos de Fe (hematita).</p>
+<p><b>Dança dos elementos</b>: Ca, K, Na e Mg são solúveis e saem com a lixiviação; O, Si, Al e Fe ficam e formam os minerais secundários (argilominerais, óxidos e hidróxidos de Fe e Al), ao lado do quartzo residual.</p>
 <p>Mais intemperismo → mais hidrólise → mais perda de Si → minerais menos complexos (2:1 → 1:1 caulinita → óxidos de Fe e Al). É o caso dos solos do Brasil.</p>
 <h3>Superfície específica e coloides</h3>
 <p>Superfície específica (m²/g) cresce quanto menores as partículas. Coloides são as menores partículas: alta SE, superfícies carregadas que atraem íons, onde acontece a maior parte das reações químicas (argilas, óxidos, MOS).</p>
@@ -291,7 +366,27 @@ footer{color:var(--mut);font-size:14px}
 <p>pH em que a superfície tem carga líquida nula. pH &gt; PCZ → carga negativa; pH &lt; PCZ → positiva. O PCZ do solo depende dos PCZ dos seus constituintes e de suas interações.</p>
 <div id="pcz"></div>
 <div class="key"><b>Latossolo do Cerrado.</b> Horizonte A: mais MO, PCZ menor, pH &gt; PCZ, carga líquida negativa, CTC &gt; CTA. Horizonte B: pouca MO, óxidos dominam, PCZ maior, pH pode ficar &lt; PCZ, carga pode ser positiva (CTA &gt; CTC).</div>
-<p>Na grande maioria dos solos as partículas têm carga negativa e atraem cátions.</p>
+<p>Na grande maioria dos solos as partículas têm carga negativa e atraem cátions. Cargas positivas apreciáveis aparecem em solos tropicais úmidos, muito intemperizados e pobres em MO, sobretudo em subsuperfície.</p>
+</div>
+</div>
+
+<div class="g2" style="margin-top:8px">
+<div class="box">
+<h3>CTC, soma de bases e V%</h3>
+<p>CTC = capacidade de reter e trocar cátions, ou seja, quantidade de cargas negativas dos coloides (mmolc/dm³ por volume, mmolc/kg por massa). Solos argilosos e ricos em MO têm CTC alta; nos solos tropicais o húmus domina a CTC.</p>
+<p class="f">SB = K + Ca + Mg + Na</p><br>
+<p class="f">CTC efetiva = SB + Al</p> <span style="color:var(--mut);font-size:15px">no pH atual do solo</span><br>
+<p class="f">CTC total (pH 7) = SB + (H + Al)</p> <span style="color:var(--mut);font-size:15px">capacidade máxima</span><br>
+<p class="f">V% = 100 · SB / CTC<sub>pH 7</sub></p>
+</div>
+<div class="box">
+<h3>Contas de laboratório</h3>
+<p><b>Umidade</b> (estufa): <span class="f">w = (mᵢ − mₑ)/mₑ × 100</span></p>
+<p><b>MOS</b> (queima em mufla): <span class="f">MOS% = (mₑ − mₘ)/mₑ × 100</span> e em g/kg multiplica por 1000.</p>
+<p style="font-size:15px;color:var(--mut)">mᵢ = solo úmido, mₑ = após estufa, mₘ = após mufla.</p>
+<p><b>Superfície específica</b> (azul de metileno): <span class="f">SE = 3,67 · V / m</span> (m²/g)</p>
+<p><b>CTC</b> (azul de metileno): <span class="f">CTC = V · C · 100 / m</span> (cmolc/kg)</p>
+<p style="font-size:15px;color:var(--mut)">V = mL de azul gasto, m = g de solo, C = normalidade. Para 1,5 g/L: N = (1,5/319,9) ≈ 0,00469.</p>
 </div>
 </div>
 </div></section>
@@ -309,13 +404,13 @@ footer{color:var(--mut);font-size:14px}
 </div></section>
 
 <section class="band" id="quiz"><div class="in">
-<h2>Quiz: 20 questões</h2>
+<h2>Quiz: 29 questões</h2>
 <p class="lead">Escolha uma alternativa; a correção e a explicação aparecem na hora.</p>
 <div class="quiz" id="qz"></div>
-<div class="score"><span id="sc">0 de 20 respondidas</span><button id="rs" type="button">Recomeçar</button></div>
+<div class="score"><span id="sc">0 de 29 respondidas</span><button id="rs" type="button">Recomeçar</button></div>
 </div></section>
 
-<footer class="band"><div class="in">Feito a partir das aulas de SGS-0330 (Compactação, Permeabilidade, Propriedades Químicas 1 e 2) e de Nogueira (2005), Mecânica dos Solos: Ensaios de Laboratório, cap. 9. Os exercícios de permeabilidade e pH usam números de exemplo.</div></footer>
+<footer class="band"><div class="in">Feito a partir das aulas de SGS-0330 (Compactação, Permeabilidade, Propriedades Químicas 1 e 2) de Nogueira (2005), Mecânica dos Solos: Ensaios de Laboratório, cap. 9, e do Resumo P2 de Geologia II (EESC USP). Os exercícios de permeabilidade, pH, CTC, MOS e azul de metileno usam números de exemplo.</div></footer>
 
 <script>
 {
@@ -352,6 +447,9 @@ sv.addEventListener('click',e=>{const g=e.target.closest('.pt');if(g)show(+g.dat
 sv.addEventListener('keydown',e=>{const g=e.target.closest('.pt');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(+g.dataset.i)}});
 const ro=new ResizeObserver(draw);ro.observe(fig);show(5);
 
+const ES=[['1,13',27,35,'0,9'],['1,26',13,44,'2,4'],['1,38',4,49,'4,1']];
+document.getElementById('estados').innerHTML='<div class="scroll"><table><thead><tr><th class="n">Densidade (g/cm³)</th><th>Poros: <span style="color:var(--water)">macro</span> e <span style="color:var(--clay)">micro</span></th><th class="n">Macro</th><th class="n">Micro</th><th class="n">RP (MPa)</th></tr></thead><tbody>'+ES.map(e=>`<tr><td class="n"><b>${e[0]}</b></td><td style="min-width:120px"><div style="display:flex;height:14px;border-radius:3px;overflow:hidden;background:var(--line)"><div style="width:${e[1]/70*100}%;background:var(--water)"></div><div style="width:${e[2]/70*100}%;background:var(--clay)"></div></div></td><td class="n">${e[1]}%</td><td class="n">${e[2]}%</td><td class="n"><b>${e[3]}</b></td></tr>`).join('')+'</tbody></table></div>';
+
 const poros=[['Megaporos','1–4 mm',4],['Macroporos','0,1–1 mm',1],['Mesoporos','0,03–0,1 mm',0.1],['Microporos','0,005–0,03 mm',0.03],['Ultramicroporos','0,001–0,005 mm',0.005],['Criptoporos','< 0,001 mm',0.001]];
 const lg=v=>(Math.log10(v)+3.3)/(Math.log10(4)+3.3)*100;
 document.getElementById('poros').innerHTML=poros.map(p=>`<div class="bar"><span>${p[0]}</span><div style="width:${lg(p[2])}%"></div><span class="n">${p[1].replace(' mm','')}</span></div>`).join('')+'<div class="bar"><span></span><span style="font-size:13px;color:var(--mut)">tamanho (mm)</span></div>';
@@ -362,15 +460,18 @@ document.getElementById('ctc').innerHTML='<div class="scroll"><table><thead><tr>
 const pcz=[['Húmus','< 2,0',1.8],['Montmorilonita','2,5',2.5],['Caulinita','4,6',4.6],['Gibbsita','5,0',5.0],['Magnetita','6,5',6.5],['Hematita','6,7',6.7],['Goethita','7,8',7.8],['Hidróxido de Fe','8,5',8.5],['Óxido de Al','9,1',9.1]];
 document.getElementById('pcz').innerHTML=pcz.map(c=>`<div class="bar"><span>${c[0]}</span><div style="width:${c[2]/10*100}%;background:var(--clay)"></div><span class="n">${c[1]}</span></div>`).join('')+'<p style="font-size:15px;color:var(--mut)">PCZ por coloide (Sparks, 1995), escala de pH 0–10. Num solo com pH 5,5, húmus e caulinita estão negativos; goethita e óxido de Al, positivos.</p>';
 
-const F=[['Umidade','w = Mₐ / Mₛ × 100','massa de água sobre massa de sólidos'],['Massa específica úmida','ρ = M / V','M = (cilindro + solo) − cilindro'],['Massa específica seca','ρd = ρ / (1 + w)','w em decimal'],['Massa seca no cilindro','Mₛ = (Mₜ − M_cil) / (1 + w)','ρd = Mₛ / Vₜ'],['Curva de saturação','ρd = ρₛ·ρw·Sr / (ρw·Sr + ρₛ·w)','traçar Sr = 100%, 90%…'],['Índice de vazios','e = ρₛ/ρd − 1','n = e / (1 + e)'],['Grau de saturação','Sr = w·ρₛ / (e·ρw)','w e Sr em decimal'],['Energia de compactação','E = M·g·h·N·n / V','2,5·9,81·0,305·26·3 / 0,001 ≈ 583 kJ/m³'],['Lei de Darcy','Q = k·i·A ,  i = h/L','Q = volume / tempo'],['Carga constante','k = Q / (i·A)','areias'],['Carga variável','k = 2,3·a·L/(A·t)·log(hᵢ/h_f)','argilas'],['Correção de temperatura','k₂₀ = k_T·μ_T/μ₂₀','μ cai quando T sobe'],['Umidade volumétrica','θ = Va/Vt = (ρd/ρw)·w','θ em cm³/cm³'],['pH','pH = −log[H⁺]','1 unidade = 10×'],['ΔpH','ΔpH = pH_KCl − pH_H₂O','negativo → carga líquida negativa']];
+const F=[['Umidade','w = Mₐ / Mₛ × 100','massa de água sobre massa de sólidos'],['Massa específica úmida','ρ = M / V','M = (cilindro + solo) − cilindro'],['Massa específica seca','ρd = ρ / (1 + w)','w em decimal'],['Massa seca no cilindro','Mₛ = (Mₜ − M_cil) / (1 + w)','ρd = Mₛ / Vₜ'],['Curva de saturação','ρd = ρₛ·ρw·Sr / (ρw·Sr + ρₛ·w)','traçar Sr = 100%, 90%…'],['Índice de vazios','e = ρₛ/ρd − 1','n = e / (1 + e)'],['Grau de saturação','Sr = w·ρₛ / (e·ρw)','w e Sr em decimal'],['Energia de compactação','E = M·g·h·N·n / V','2,5·9,81·0,305·26·3 / 0,001 ≈ 583 kJ/m³'],['Lei de Darcy','Q = k·i·A ,  i = h/L','Q = volume / tempo'],['Carga constante','k = Q / (i·A)','areias'],['Carga variável','k = 2,3·a·L/(A·t)·log(hᵢ/h_f)','argilas'],['Correção de temperatura','k₂₀ = k_T·μ_T/μ₂₀','μ cai quando T sobe'],['Umidade volumétrica','θ = Va/Vt = (ρd/ρw)·w','θ em cm³/cm³'],['pH','pH = −log[H⁺]','1 unidade = 10×'],['ΔpH','ΔpH = pH_KCl − pH_H₂O','negativo → carga líquida negativa'],['Soma de bases','SB = K + Ca + Mg + Na','cmolc/dm³ ou mmolc/dm³'],['CTC efetiva','CTCₑ = SB + Al','no pH atual'],['CTC total','CTC = SB + (H + Al)','a pH 7'],['Saturação por bases','V% = 100·SB / CTC','usa a CTC a pH 7'],['Matéria orgânica','MOS% = (mₑ − mₘ)/mₑ × 100','mufla; × 1000 dá g/kg'],['Superfície específica','SE = 3,67·V/m','azul de metileno, m²/g'],['CTC por azul de metileno','CTC = V·C·100/m','cmolc/kg; C = normalidade']];
 document.getElementById('ftab').innerHTML=F.map(f=>`<tr><td data-l="Grandeza"><b>${f[0]}</b></td><td data-l="Fórmula"><span class="f" style="font-size:17px;white-space:normal">${f[1]}</span></td><td data-l="Lembrete">${f[2]}</td></tr>`).join('');
 
 const EX=[['Umidade de uma cápsula (Nogueira, ponto 1)','Solo + tara = 90,10 g; sólidos + tara = 83,23 g; tara = 27,95 g. Qual é w?','Água = 90,10 − 83,23 = 6,87 g. Sólidos = 83,23 − 27,95 = 55,28 g. w = 6,87 / 55,28 = <b>12,4%</b>.'],
 ['Ponto de máximo da curva','w<sub>ót</sub> = 16,5%, ρ<sub>d,máx</sub> = 1,726 g/cm³, ρs = 2,692 g/cm³. Calcule e, n, Sr e ρ.','e = 2,692/1,726 − 1 = <b>0,56</b>. n = 0,56/1,56 = <b>35,9%</b>. Sr = 0,165 × 2,692 / 0,56 = <b>79,4%</b>. ρ = 1,726 × 1,165 = <b>2,011 g/cm³</b>.'],
 ['Permeâmetro de carga constante','Areia: passam 500 cm³ em 60 s. h = 30 cm, L = 15 cm, A = 80 cm². Calcule k.','Q = 500/60 = 8,33 cm³/s. i = 30/15 = 2. k = 8,33 / (2 × 80) = <b>5,2 × 10⁻² cm/s</b>.'],
 ['Permeâmetro de carga variável','Argila: a = 0,5 cm², L = 10 cm, A = 80 cm². O nível cai de 100 para 50 cm em 600 s. Calcule k.','k = 2,3 × (0,5 × 10)/(80 × 600) × log(100/50) = 2,3 × 1,04 × 10⁻⁴ × 0,301 = <b>7,2 × 10⁻⁵ cm/s</b>.'],
-['Correção para 20 °C','Ensaio a 25 °C deu k = 1,0 × 10⁻⁴ cm/s. μ₂₅ = 0,890 e μ₂₀ = 1,002 mPa·s. Quanto vale k₂₀?','k₂₀ = 1,0 × 10⁻⁴ × 0,890/1,002 = <b>8,9 × 10⁻⁵ cm/s</b>. Água mais fria é mais viscosa, então k a 20 °C é menor.'],
-['pH e concentração','Um solo foi de pH 6,0 para pH 4,5. Quantas vezes aumentou [H⁺]?','[H⁺] passou de 10⁻⁶ para 10⁻⁴˒⁵ mol/L. Razão = 10¹˒⁵ ≈ <b>31,6 vezes</b>.']];
+['Correção para 20 °C','Ensaio a 25 °C deu k = 1,0 × 10⁻⁴ cm/s. μ₂₅ = 0,890 e μ₂₀ = 1,005 mPa·s. Quanto vale k₂₀?','k₂₀ = 1,0 × 10⁻⁴ × 0,890/1,005 = <b>8,9 × 10⁻⁵ cm/s</b>. Água mais fria é mais viscosa, então k a 20 °C é menor.'],
+['pH e concentração','Um solo foi de pH 6,0 para pH 4,5. Quantas vezes aumentou [H⁺]?','[H⁺] passou de 10⁻⁶ para 10⁻⁴˒⁵ mol/L. Razão = 10¹˒⁵ ≈ <b>31,6 vezes</b>.'],
+['CTC e V%','Análise (cmolc/dm³): K = 0,2; Ca = 2,5; Mg = 0,8; Na = 0,05; Al = 0,6; H + Al = 4,0. Calcule SB, CTC efetiva, CTC total e V%.','SB = 0,2 + 2,5 + 0,8 + 0,05 = <b>3,55</b>. CTC efetiva = 3,55 + 0,6 = <b>4,15</b>. CTC total = 3,55 + 4,0 = <b>7,55</b>. V% = 100 × 3,55/7,55 = <b>47%</b>.'],
+['Umidade e matéria orgânica','Solo úmido mᵢ = 50,00 g; após estufa mₑ = 42,00 g; após mufla mₘ = 40,32 g. Calcule w e MOS.','w = (50,00 − 42,00)/42,00 × 100 = <b>19,0%</b>. MOS = (42,00 − 40,32)/42,00 × 100 = <b>4,0%</b> = <b>40 g/kg</b>.'],
+['Azul de metileno','Em 1,0 g de solo gastaram-se 12 mL de azul de metileno a 1,5 g/L (C = 0,00469 N). Calcule SE e CTC.','SE = 3,67 × 12/1,0 = <b>44 m²/g</b>. CTC = 12 × 0,00469 × 100/1,0 = <b>5,6 cmolc/kg</b>.']];
 document.getElementById('ex').innerHTML=EX.map(e=>`<div class="box"><h3>${e[0]}</h3><p>${e[1]}</p><div class="sol">${e[2]}</div></div>`).join('');
 
 const Q=[
@@ -386,14 +487,23 @@ const Q=[
 ['Por que os resultados de k são corrigidos para 20 °C?',['Porque a densidade dos sólidos muda','Porque a viscosidade da água varia com a temperatura','Porque o gradiente muda','Por exigência do cilindro'],1,'k₂₀ = k_T · μ_T/μ₂₀. Água quente é menos viscosa e flui mais.'],
 ['Se o pH cai de 6 para 4, a concentração de H⁺:',['Dobra','Aumenta 10 vezes','Aumenta 100 vezes','Cai 100 vezes'],2,'pH é logarítmico: 10⁻⁶ → 10⁻⁴ mol/L.'],
 ['ΔpH = pH KCl − pH H₂O negativo indica:',['Saldo de cargas positivas','Saldo de cargas negativas','Carga nula (PCZ)','Solo salino'],1,'É o caso mais comum. ΔpH positivo indica predomínio de cargas positivas.'],
-['O pH em CaCl₂ é usado em fertilidade porque:',['Dá valores maiores que em água','Estabiliza a leitura mais rápido e correlaciona melhor com as plantas','Mede a salinidade','Mede o Eh'],1,'E pH H₂O > pH CaCl₂.'],
+['O pH em CaCl₂ é usado em fertilidade porque:',['Dá valores maiores que em água','Estabiliza a leitura mais rápido e correlaciona melhor com as plantas','Mede a salinidade','Mede o Eh'],1,'O slide escreve pH H₂O &lt; pH CaCl₂, mas na prática o CaCl₂ costuma dar leitura um pouco menor.'],
 ['Na ausência de O₂, qual receptor de elétrons é usado primeiro?',['Sulfato','Ferro (III)','Nitrato','CO₂'],2,'Sequência: O₂ → NO₃⁻ → Mn(IV) → Fe(III) → SO₄²⁻ → CO₂.'],
 ['Eh muito baixo (ex.: −100 mV) indica:',['Solo bem aerado e oxidante','Solo reduzido, típico de áreas encharcadas','Solo salino','Solo calcário'],1,'Quanto menor o Eh, maior a concentração de espécies reduzidas.'],
 ['Desvantagem da condutividade elétrica para avaliar salinidade:',['É cara','Não é portátil','Não revela quais sais estão presentes','É lenta'],2,'É simples, rápida, barata e portátil, mas só mede a quantidade total de íons.'],
 ['Adsorção por ligação covalente (específica) é:',['Fraca e reversível','Forte, com compartilhamento de elétrons','Sempre de ânions','Típica de areias'],1,'A ligação iônica é a fraca e reversível.'],
 ['Cargas permanentes:',['Variam com o pH','Ocorrem em óxidos de Fe e Al','Vêm de substituição isomórfica e são sempre negativas','Podem ser positivas'],2,'Ex.: Si⁴⁺ trocado por Al³⁺ no tetraedro gera uma carga negativa. Ocorrem em argilas 2:1.'],
 ['Qual coloide tem a maior CTC?',['Caulinita','Óxidos de Fe e Al','Substâncias húmicas','Mica fina'],2,'Húmicas: 100–500 cmolc/kg. Por isso a MOS responde por 20–70% da CTC de muitos solos.'],
-['No horizonte B de um Latossolo, rico em óxidos, com pH abaixo do PCZ:',['Predomina CTC','A carga líquida pode ser positiva e CTA > CTC','O solo não tem carga','O PCZ é muito baixo'],1,'Óxidos têm PCZ alto; abaixo dele a superfície fica protonada e positiva.']];
+['No horizonte B de um Latossolo, rico em óxidos, com pH abaixo do PCZ:',['Predomina CTC','A carga líquida pode ser positiva e CTA > CTC','O solo não tem carga','O PCZ é muito baixo'],1,'Óxidos têm PCZ alto; abaixo dele a superfície fica protonada e positiva.'],
+['Quando o risco de compactar um solo agrícola pelo tráfego é maior?',['Solo seco e duro','Solo na umidade ideal de preparo','Solo muito molhado ou saturado','O risco não depende da umidade'],2,'Saturado: consistência viscosa, suporte de carga muito baixo; o tráfego repetido compacta.'],
+['Em relação a um solo argiloso, um solo arenoso compactado na mesma energia tem:',['w ót maior e ρd,máx menor','w ót menor e ρd,máx maior','os dois iguais','w ót e ρd,máx menores'],1,'Areia tem menos coesão e retém menos água.'],
+['A matéria orgânica, na resistência à penetração e na ρd do Proctor:',['Aumenta as duas','Reduz a RP e reduz a ρd','Aumenta a RP e reduz a ρd','Não interfere'],1,'A MO agrega o solo e é leve.'],
+['Por que a capilaridade é maior em argila do que em areia?',['A argila tem poros maiores','A argila tem poros menores','A areia tem mais MO','A argila tem menos adesão'],1,'Poros finos, com coesão e adesão, fazem a água subir mais alto.'],
+['A porosidade idealizada considera:',['Poros irregulares e isolados','Poros uniformes, esféricos ou cilíndricos e todos conectados','Só os macroporos','Só os microporos'],1,'É um modelo de cálculo; a porosidade real tem poros irregulares e nem todos ligados.'],
+['Na série de Bowen, qual mineral é o mais suscetível ao intemperismo?',['Quartzo','Muscovita','Olivina','K-feldspato'],2,'Cristaliza primeiro, em alta temperatura; o quartzo é o mais estável.'],
+['CTC efetiva é calculada por:',['SB + (H + Al)','SB + Al','SB × 100 / CTC','K + Ca + Mg'],1,'SB + (H + Al) é a CTC total a pH 7.'],
+['Com SB = 3 e CTC a pH 7 = 10 cmolc/dm³, V% vale:',['3%','30%','33%','70%'],1,'V% = 100 × 3/10.'],
+['Para medir a matéria orgânica por perda de massa, o solo seco em estufa vai para:',['Permeâmetro','Mufla (queima)','Panela de Richards','Cilindro de Proctor'],1,'MOS% = (mₑ − mₘ)/mₑ × 100.']];
 const qz=document.getElementById('qz'),sc=document.getElementById('sc');
 let ans={};
 const tally=()=>{const n=Object.keys(ans).length,ok=Object.values(ans).filter(Boolean).length;sc.textContent=n?`${ok} acertos em ${n} respondidas de ${Q.length}`:`0 de ${Q.length} respondidas`};

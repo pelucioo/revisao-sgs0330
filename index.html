@@ -83,6 +83,18 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bar div{height:14px;border-radius:3px;background:var(--water)}
 .bar .n{text-align:right;font-variant-numeric:tabular-nums}
 footer{color:var(--mut);font-size:14px}
+.ix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.ix{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ix div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.ix small{font-size:14px;color:var(--mut);line-height:1.25}
+.eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:21px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px 2px}
+.fr>span:last-child{padding:2px 4px 0}
+.ix .note{font-size:14px;color:var(--water);font-family:"Source Sans 3",sans-serif}
+.conv{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 4px}
+.conv span{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:8px 14px;white-space:nowrap;font-weight:600}
+.conv b{color:var(--soil);white-space:nowrap}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:600}.f{font-size:17px}}
 @media(prefers-reduced-motion:no-preference){.opts button{transition:background .15s,border-color .15s}}
 </style>
@@ -95,8 +107,33 @@ footer{color:var(--mut);font-size:14px}
 </div></header>
 
 <nav><div class="scroll">
-<a href="#compactacao">Compactação</a><a href="#proctor">Ensaio de Proctor</a><a href="#permeabilidade">Permeabilidade</a><a href="#quimica1">Química 1</a><a href="#quimica2">Química 2</a><a href="#formulas">Fórmulas</a><a href="#exercicios">Exercícios</a><a href="#quiz">Quiz</a>
+<a href="#indices">Índices físicos</a><a href="#compactacao">Compactação</a><a href="#proctor">Ensaio de Proctor</a><a href="#permeabilidade">Permeabilidade</a><a href="#quimica1">Química 1</a><a href="#quimica2">Química 2</a><a href="#formulas">Fórmulas</a><a href="#exercicios">Exercícios</a><a href="#quiz">Quiz</a>
 </div></nav>
+
+<section class="band" id="indices"><div class="in">
+<h2>Índices físicos: a base de todas as contas</h2>
+<p class="lead">Volume e massa (ou peso) de cada fase: sólidos (s), água (w) e vazios (v). Mesmas fórmulas nas duas versões, só troca massa M por peso P.</p>
+<div class="g2">
+<div class="box"><h3>Em massa (g/cm³)</h3><div class="ix" id="ixm"></div></div>
+<div class="box"><h3>Em peso (kN/m³)</h3><div class="ix" id="ixp"></div></div>
+</div>
+<div class="g2" style="margin-top:18px">
+<div>
+<h3>Massa específica → peso específico</h3>
+<div class="conv"><span>ρ em g/cm³</span><b>× 10 →</b><span>γ em kN/m³</span></div>
+<div class="conv"><span>ρ em g/cm³</span><b>× 1000 →</b><span>ρ em kg/m³</span></div>
+<div class="conv"><span>ρ em kg/m³</span><b>÷ 100 →</b><span>γ em kN/m³</span></div>
+<p style="font-size:15px;color:var(--mut)">Ex.: ρd = 1,726 g/cm³ → γd ≈ 17,26 kN/m³ (usando g ≈ 10 m/s²).</p>
+</div>
+<div>
+<h3>Relações que mais caem nas contas</h3>
+<p class="f">ρd = ρ / (1 + w)</p><br>
+<p class="f">e = ρs/ρd − 1</p> &nbsp; <p class="f">n = e / (1 + e)</p><br>
+<p class="f">Sr · e = w · ρs / ρw</p>
+<p style="font-size:15px;color:var(--mut)">Use w, n e Sr em decimal nas contas (16,5% = 0,165).</p>
+</div>
+</div>
+</div></section>
 
 <section class="band" id="compactacao"><div class="in">
 <h2>Compactação: mais sólidos no mesmo volume</h2>
@@ -158,8 +195,7 @@ footer{color:var(--mut);font-size:14px}
 <h3>Compactação: degradação ou solução?</h3>
 <p><b>Degradação</b> quando é descontrolada onde o solo precisa estar aerado e permeável: menos infiltração e drenagem, raízes rasas, menos O₂ e vida microbiana, mais escoamento e erosão. Na agricultura vem do maquinário pesado (café, milho, soja).</p>
 <p><b>Solução</b> em engenharia: mais capacidade de carga, menos recalque e deformação, mais resistência ao cisalhamento (taludes e encostas) e menos permeabilidade (barragens, base de aterro sanitário).</p>
-<h3>Índices físicos</h3>
-<p class="f">e = Vv/Vs &nbsp; n = Vv/V &nbsp; S = Vw/Vv &nbsp; w = Mw/Ms</p>
+<p style="font-size:15px;color:var(--mut)">Índices físicos: veja a primeira seção da página.</p>
 </div>
 </div>
 </div></section>
@@ -446,6 +482,19 @@ sv.innerHTML=s};
 sv.addEventListener('click',e=>{const g=e.target.closest('.pt');if(g)show(+g.dataset.i)});
 sv.addEventListener('keydown',e=>{const g=e.target.closest('.pt');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(+g.dataset.i)}});
 const ro=new ResizeObserver(draw);ro.observe(fig);show(5);
+
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const IX=k=>{const M=k==='m',S=M?'M':'P';return [
+['Teor de umidade','w',fr(S+'<sub>w</sub>',S+'<sub>s</sub>')],
+['Índice de vazios','e',fr('V<sub>v</sub>','V<sub>s</sub>')],
+[M?'Massa específica dos sólidos':'Peso específico dos sólidos',M?'ρ<sub>s</sub>':'γ<sub>s</sub>',fr(S+'<sub>s</sub>','V<sub>s</sub>')],
+[M?'Massa específica aparente seca':'Peso específico aparente seco',M?'ρ<sub>d</sub>':'γ<sub>d</sub>',fr(S+'<sub>s</sub>','V')],
+['Porosidade','n',fr('V<sub>v</sub>','V')],
+[M?'Massa específica da água':'Peso específico da água',M?'ρ<sub>w</sub>':'γ<sub>w</sub>',fr(S+'<sub>w</sub>','V<sub>w</sub>'),M?'ρ<sub>w</sub> = 1,0 g/cm³':'γ<sub>w</sub> = 10 kN/m³'],
+[M?'Massa específica saturada':'Peso específico saturado',M?'ρ<sub>sat</sub>':'γ<sub>sat</sub>',fr(S+'<sub>T</sub>','V')],
+['Grau de saturação','S<sub>r</sub>',fr('V<sub>w</sub>','V<sub>v</sub>')],
+[M?'Massa específica natural':'Peso específico natural',M?'ρ':'γ',fr(S,'V')]].map(x=>`<div><small>${x[0]}</small><span class="eq"><span>${x[1]}</span><span>=</span>${x[2]}</span>${x[3]?`<span class="note">${x[3]}</span>`:''}</div>`).join('')};
+document.getElementById('ixm').innerHTML=IX('m');document.getElementById('ixp').innerHTML=IX('p');
 
 const ES=[['1,13',27,35,'0,9'],['1,26',13,44,'2,4'],['1,38',4,49,'4,1']];
 document.getElementById('estados').innerHTML='<div class="scroll"><table><thead><tr><th class="n">Densidade (g/cm³)</th><th>Poros: <span style="color:var(--water)">macro</span> e <span style="color:var(--clay)">micro</span></th><th class="n">Macro</th><th class="n">Micro</th><th class="n">RP (MPa)</th></tr></thead><tbody>'+ES.map(e=>`<tr><td class="n"><b>${e[0]}</b></td><td style="min-width:120px"><div style="display:flex;height:14px;border-radius:3px;overflow:hidden;background:var(--line)"><div style="width:${e[1]/70*100}%;background:var(--water)"></div><div style="width:${e[2]/70*100}%;background:var(--clay)"></div></div></td><td class="n">${e[1]}%</td><td class="n">${e[2]}%</td><td class="n"><b>${e[3]}</b></td></tr>`).join('')+'</tbody></table></div>';

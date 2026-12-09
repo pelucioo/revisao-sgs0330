@@ -87,6 +87,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bar div{height:14px;border-radius:3px;background:var(--water)}
 .bar .n{text-align:right;font-variant-numeric:tabular-nums}
 footer{color:var(--mut);font-size:14px}
+.atr{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start;margin:8px 0 18px}
+@media(max-width:760px){.atr{grid-template-columns:minmax(0,1fr)}}
+.atr svg{width:100%;height:auto;background:var(--pan);border:1px solid var(--line);border-radius:12px;display:block}
+.atr svg text{font:700 15px "Source Sans 3",sans-serif;fill:#fff}
+.s-solo{fill:#c98a4a}.s-sap{fill:#e2b77a}.s-rocha{fill:#8d8178}.s-res{fill:#5d6b3a}.s-cov{fill:#a5672f}.s-na{stroke:var(--water);stroke-width:3;stroke-dasharray:9 6;fill:none}.s-base{stroke:#22170f;stroke-width:5;fill:none}.s-dr{stroke:#f4f1ee;stroke-width:6}.s-drl{stroke:#22170f;stroke-width:1.5;stroke-dasharray:3 3}.s-lag{fill:var(--water)}.s-poco{stroke:#22170f;stroke-width:4}.s-mk{fill:var(--soilD);stroke:#fff;stroke-width:2}
+.leg{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.leg li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;font-size:16px}
+.leg b.n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--soilD);color:#fff;font-size:14px}
 .tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:10px}
 @media(max-width:760px){.tr{grid-template-columns:minmax(0,1fr)}}
 .tr h4{font-family:Archivo,sans-serif;font-size:16px;margin:0 0 8px;color:var(--mut)}
@@ -125,7 +133,7 @@ footer{color:var(--mut);font-size:14px}
 </div></header>
 
 <nav><div class="scroll">
-<a href="#indices">Índices físicos</a><a href="#compactacao">Compactação</a><a href="#proctor">Ensaio de Proctor</a><a href="#permeabilidade">Permeabilidade</a><a href="#quimica1">Química 1</a><a href="#quimica2">Química 2</a><a href="#formulas">Fórmulas</a><a href="#exercicios">Exercícios</a><a href="#treino">Treino</a><a href="#quiz">Quiz</a>
+<a href="#indices">Índices físicos</a><a href="#compactacao">Compactação</a><a href="#proctor">Ensaio de Proctor</a><a href="#permeabilidade">Permeabilidade</a><a href="#quimica1">Química 1</a><a href="#quimica2">Química 2</a><a href="#viagem">Viagem: aterro</a><a href="#formulas">Fórmulas</a><a href="#exercicios">Exercícios</a><a href="#treino">Treino</a><a href="#quiz">Quiz</a>
 </div></nav>
 
 <section class="band" id="indices"><div class="in">
@@ -445,6 +453,99 @@ footer{color:var(--mut);font-size:14px}
 </div>
 </div></section>
 
+<section class="band" id="viagem"><div class="in">
+<h2>Viagem de campo: o aterro sanitário da Transer</h2>
+<p class="lead">Vai cair na prova. O local foi escolhido por duas condições geológicas: <b>nível d'água profundo</b> e <b>regolito espesso e fácil de escavar</b>. Juntas, elas reduzem o risco de o chorume chegar à zona saturada.</p>
+<div class="atr">
+<svg viewBox="0 0 800 330" role="img" aria-label="Corte esquemático do aterro na vertente">
+<polygon class="s-rocha" points="0,70 800,230 800,330 0,330"/>
+<polygon class="s-sap" points="0,70 800,230 800,340 0,180"/>
+<polygon class="s-solo" points="0,70 800,230 800,255 0,95"/>
+<polygon class="s-res" points="220,105 290,105 320,133 390,133 420,161 490,161 520,189 600,189 600,225 220,150"/>
+<polyline class="s-cov" style="fill:none;stroke:#a5672f;stroke-width:5" points="220,105 290,105 320,133 390,133 420,161 490,161 520,189 600,189"/>
+<polyline class="s-base" points="220,105 220,150 600,225 600,189"/>
+<line class="s-dr" x1="405" y1="186" x2="405" y2="115"/><line class="s-drl" x1="405" y1="186" x2="405" y2="115"/>
+<ellipse class="s-lag" cx="685" cy="214" rx="38" ry="9"/>
+<line class="s-poco" x1="130" y1="96" x2="130" y2="232"/><line class="s-poco" x1="755" y1="221" x2="755" y2="300"/>
+<line class="s-na" x1="0" y1="190" x2="800" y2="266"/>
+<circle class="s-mk" cx="60" cy="210" r="14"/><text x="60" y="215" text-anchor="middle">1</text>
+<circle class="s-mk" cx="40" cy="62" r="14"/><text x="40" y="67" text-anchor="middle">2</text>
+<circle class="s-mk" cx="40" cy="140" r="14"/><text x="40" y="145" text-anchor="middle">3</text>
+<circle class="s-mk" cx="270" cy="85" r="14"/><text x="270" y="90" text-anchor="middle">4</text>
+<circle class="s-mk" cx="560" cy="238" r="14"/><text x="560" y="243" text-anchor="middle">5</text>
+<circle class="s-mk" cx="405" cy="96" r="14"/><text x="405" y="101" text-anchor="middle">6</text>
+<circle class="s-mk" cx="685" cy="188" r="14"/><text x="685" y="193" text-anchor="middle">7</text>
+<circle class="s-mk" cx="130" cy="76" r="14"/><text x="130" y="81" text-anchor="middle">8</text>
+</svg>
+<ol class="leg">
+<li><b class="n">1</b><span><b>Nível d'água</b> (tracejado): zona saturada a ~<b>20 m</b> na parte alta e ~<b>6 m</b> na parte baixa.</span></li>
+<li><b class="n">2</b><span><b>Solo</b>: primeira camada do regolito.</span></li>
+<li><b class="n">3</b><span><b>Saprolito</b>: rocha alterada; com o solo forma um regolito espesso e fácil de escavar.</span></li>
+<li><b class="n">4</b><span><b>Resíduos em patamares</b>: taludes cobertos com solo, intercalados com bermas.</span></li>
+<li><b class="n">5</b><span><b>Base impermeabilizada</b> das células.</span></li>
+<li><b class="n">6</b><span><b>Dreno vertical</b> de gases e chorume, com brita entre tubo e tela.</span></li>
+<li><b class="n">7</b><span><b>Lagoa de coleta</b> do chorume.</span></li>
+<li><b class="n">8</b><span><b>Poços de monitoramento</b> da água subterrânea (4 no total).</span></li>
+</ol>
+</div>
+<p style="font-size:15px;color:var(--mut)">Esquema simplificado, fora de escala.</p>
+
+<div class="g2">
+<div>
+<h3>Por que o aterro está ali</h3>
+<ul>
+<li><b>Nível d'água profundo</b>: ~6 m na parte baixa e ~20 m na parte alta.</li>
+<li><b>Regolito muito espesso</b> (solo + saprolito), fácil de escavar. Funciona como <b>barreira natural</b>: o chorume teria que atravessar muito material antes de atingir a zona saturada.</li>
+<li>Também pesaram o <b>acesso pelas rodovias</b> e os <b>municípios atendidos</b>.</li>
+</ul>
+<h3>Como foi construído</h3>
+<ul>
+<li>A vertente foi escavada e os resíduos dispostos em <b>patamares</b>: <b>taludes</b> intercalados com <b>bermas</b>.</li>
+<li><b>Taludes</b> cobertos com solo para evitar erosão.</li>
+<li><b>Bermas</b> reduzem a velocidade da água da chuva e permitem a drenagem superficial.</li>
+<li><b>Material de cobertura</b>: LL e LP que permitam compactá-lo perto da <b>umidade ótima</b>, com <b>baixa permeabilidade</b>, e pouco erodível. O material do local é <b>erodível</b>, então a cobertura exige <b>manutenção constante</b>.</li>
+</ul>
+</div>
+<div>
+<h3>Chorume e gases</h3>
+<ul>
+<li><b>Base impermeabilizada</b>; drenos desde a base levam o chorume à <b>lagoa de coleta</b>.</li>
+<li>Gases da decomposição da MO, principalmente <b>metano (CH₄) e CO₂</b>, sobem por <b>drenos verticais</b> que atravessam os resíduos até o topo.</li>
+<li><b>Brita</b> entre o tubo e a tela: muito permeável, facilita a saída de chorume e gases.</li>
+<li>A rocha da brita deve ser <b>resistente e com minerais estáveis</b>: se intemperizar, gera <b>finos que entopem</b> o dreno, que perde a função.</li>
+</ul>
+<h3>Recursos tecnológicos</h3>
+<p>Patamares, impermeabilização da base, drenagem de chorume e de gases, lagoa de coleta e <b>4 poços de monitoramento</b> para verificar se há contaminação da água subterrânea.</p>
+</div>
+</div>
+
+<h3>Ligações com o resto da matéria</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>No aterro</th><th>Tópico da prova</th></tr></thead>
+<tbody>
+<tr><td data-l="No aterro">Cobertura compactada perto da w ót para ter baixa permeabilidade</td><td data-l="Tópico">Compactação e Proctor: no ótimo, ρd é máxima e k cai</td></tr>
+<tr><td data-l="No aterro">Base impermeabilizada, regolito espesso como barreira</td><td data-l="Tópico">Permeabilidade: fluxo lento em material fino; compactação como solução</td></tr>
+<tr><td data-l="No aterro">Nível d'água profundo; zona saturada longe da base</td><td data-l="Tópico">Zonas não saturada e saturada; potenciais da água</td></tr>
+<tr><td data-l="No aterro">Brita de minerais estáveis para não gerar finos</td><td data-l="Tópico">Intemperismo e série de Bowen/Goldich: quartzo estável</td></tr>
+<tr><td data-l="No aterro">Metano e CO₂ dos resíduos</td><td data-l="Tópico">Redox: ambiente anóxico, CO₂ → CH₄ com Eh muito baixo</td></tr>
+<tr><td data-l="No aterro">Material de cobertura erodível</td><td data-l="Tópico">Compactação: degradação × solução; erosão</td></tr>
+</tbody></table></div>
+
+<h3>Perguntas prováveis</h3>
+<div class="tr">
+<div>
+<div class="tq"><p><span class="tn">1.</span>Quais condições geológicas justificam o local do aterro?</p><details><summary>Ver resposta</summary><div class="sol">Nível d'água profundo (~6 m na parte baixa, ~20 m na alta) e regolito espesso (solo + saprolito), fácil de escavar, que funciona como barreira natural entre o chorume e a zona saturada.</div></details></div>
+<div class="tq"><p><span class="tn">2.</span>Para que servem os taludes e as bermas?</p><details><summary>Ver resposta</summary><div class="sol">Taludes cobertos com solo evitam erosão; bermas reduzem a velocidade da água da chuva e permitem a drenagem superficial.</div></details></div>
+<div class="tq"><p><span class="tn">3.</span>Que propriedades deve ter o material de cobertura? Qual o problema do material local?</p><details><summary>Ver resposta</summary><div class="sol">LL e LP que permitam compactar perto da umidade ótima, resultando em baixa permeabilidade, e não ser facilmente erodível. O material do local é erodível, então exige manutenção constante.</div></details></div>
+</div>
+<div>
+<div class="tq"><p><span class="tn">4.</span>Por que usar brita nos drenos e por que a rocha precisa ter minerais estáveis?</p><details><summary>Ver resposta</summary><div class="sol">A brita é muito permeável e facilita a saída de chorume e gases. Se a rocha intemperizar, gera material fino que entope o dreno e ele perde a função.</div></details></div>
+<div class="tq"><p><span class="tn">5.</span>Quais gases o aterro gera e de onde vêm?</p><details><summary>Ver resposta</summary><div class="sol">Principalmente metano e CO₂, da decomposição da matéria orgânica dos resíduos em ambiente sem oxigênio. Saem pelos drenos verticais.</div></details></div>
+<div class="tq"><p><span class="tn">6.</span>Cite os recursos tecnológicos do aterro.</p><details><summary>Ver resposta</summary><div class="sol">Disposição em patamares, impermeabilização da base, drenagem de chorume e de gases, lagoa de coleta e quatro poços de monitoramento da água subterrânea.</div></details></div>
+</div>
+</div>
+</div></section>
+
 <section class="band" id="formulas"><div class="in">
 <h2>Quadro de fórmulas</h2>
 <div class="scroll"><table class="stack">
@@ -464,10 +565,10 @@ footer{color:var(--mut);font-size:14px}
 </div></section>
 
 <section class="band" id="quiz"><div class="in">
-<h2>Quiz: 29 questões</h2>
+<h2>Quiz: 34 questões</h2>
 <p class="lead">Escolha uma alternativa; a correção e a explicação aparecem na hora.</p>
 <div class="quiz" id="qz"></div>
-<div class="score"><span id="sc">0 de 29 respondidas</span><button id="rs" type="button">Recomeçar</button></div>
+<div class="score"><span id="sc">0 de 34 respondidas</span><button id="rs" type="button">Recomeçar</button></div>
 </div></section>
 
 <footer class="band"><div class="in">Feito a partir das aulas de SGS-0330 (Compactação, Permeabilidade, Propriedades Químicas 1 e 2) de Nogueira (2005), Mecânica dos Solos: Ensaios de Laboratório, cap. 9, e do Resumo P2 de Geologia II (EESC USP). Os exercícios de permeabilidade, pH, CTC, MOS e azul de metileno usam números de exemplo.</div></footer>
@@ -613,6 +714,11 @@ const Q=[
 ['Cargas permanentes:',['Variam com o pH','Ocorrem em óxidos de Fe e Al','Vêm de substituição isomórfica e são sempre negativas','Podem ser positivas'],2,'Ex.: Si⁴⁺ trocado por Al³⁺ no tetraedro gera uma carga negativa. Ocorrem em argilas 2:1.'],
 ['Qual coloide tem a maior CTC?',['Caulinita','Óxidos de Fe e Al','Substâncias húmicas','Mica fina'],2,'Húmicas: 100–500 cmolc/kg. Por isso a MOS responde por 20–70% da CTC de muitos solos.'],
 ['No horizonte B de um Latossolo, rico em óxidos, com pH abaixo do PCZ:',['Predomina CTC','A carga líquida pode ser positiva e CTA > CTC','O solo não tem carga','O PCZ é muito baixo'],1,'Óxidos têm PCZ alto; abaixo dele a superfície fica protonada e positiva.'],
+['Aterro da Transer: quais as duas condições geológicas que justificam o local?',['Rocha aflorante e nível d’água raso','Nível d’água profundo e regolito espesso, fácil de escavar','Solo arenoso e clima seco','Proximidade de um rio e solo orgânico'],1,'O regolito espesso (solo + saprolito) é barreira natural, e a zona saturada fica longe da base (~6 a 20 m).'],
+['No aterro, qual a função das bermas entre os taludes?',['Armazenar chorume','Reduzir a velocidade da água da chuva e permitir drenagem superficial','Aumentar a permeabilidade da cobertura','Monitorar a água subterrânea'],1,'Os taludes são cobertos com solo contra a erosão; as bermas freiam e drenam a água.'],
+['Por que a brita dos drenos deve vir de rocha resistente com minerais estáveis?',['Para ficar mais barata','Porque, se intemperizar, gera finos que entopem o dreno','Para reter o chorume','Para aumentar a produção de metano'],1,'Brita é usada por ser muito permeável; finos do intemperismo a entupiriam.'],
+['O material de cobertura do aterro deve ser:',['Compactável perto da umidade ótima, pouco permeável e pouco erodível','O mais permeável possível','Saturado e plástico','Rico em matéria orgânica'],0,'No local o material é erodível, por isso a cobertura precisa de manutenção constante.'],
+['Os gases que sobem pelos drenos verticais do aterro são principalmente:',['O₂ e N₂','Metano e CO₂','H₂S e NO₃⁻','Vapor d’água e argônio'],1,'Vêm da decomposição anaeróbia da matéria orgânica; com Eh muito baixo o CO₂ vira CH₄.'],
 ['Quando o risco de compactar um solo agrícola pelo tráfego é maior?',['Solo seco e duro','Solo na umidade ideal de preparo','Solo muito molhado ou saturado','O risco não depende da umidade'],2,'Saturado: consistência viscosa, suporte de carga muito baixo; o tráfego repetido compacta.'],
 ['Em relação a um solo argiloso, um solo arenoso compactado na mesma energia tem:',['w ót maior e ρd,máx menor','w ót menor e ρd,máx maior','os dois iguais','w ót e ρd,máx menores'],1,'Areia tem menos coesão e retém menos água.'],
 ['A matéria orgânica, na resistência à penetração e na ρd do Proctor:',['Aumenta as duas','Reduz a RP e reduz a ρd','Aumenta a RP e reduz a ρd','Não interfere'],1,'A MO agrega o solo e é leve.'],

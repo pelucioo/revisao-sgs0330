@@ -87,6 +87,17 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bar div{height:14px;border-radius:3px;background:var(--water)}
 .bar .n{text-align:right;font-variant-numeric:tabular-nums}
 footer{color:var(--mut);font-size:14px}
+.tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:10px}
+@media(max-width:760px){.tr{grid-template-columns:minmax(0,1fr)}}
+.tr h4{font-family:Archivo,sans-serif;font-size:16px;margin:0 0 8px;color:var(--mut)}
+.tq{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.tq p{margin:0 0 6px}
+.tq .sol{font-size:16px}
+.tq details{margin-top:6px}
+.tq summary{cursor:pointer;font-weight:700;color:var(--soil);min-height:44px;display:flex;align-items:center}
+.tq summary:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+.tq details .sol{border-top:1px dashed var(--line);padding-top:8px}
+.tn{display:inline-block;font-family:Archivo,sans-serif;font-weight:800;color:var(--soil);margin-right:6px}
 .ix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(max-width:520px){.ix{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ix div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
@@ -112,7 +123,7 @@ footer{color:var(--mut);font-size:14px}
 </div></header>
 
 <nav><div class="scroll">
-<a href="#indices">Índices físicos</a><a href="#compactacao">Compactação</a><a href="#proctor">Ensaio de Proctor</a><a href="#permeabilidade">Permeabilidade</a><a href="#quimica1">Química 1</a><a href="#quimica2">Química 2</a><a href="#formulas">Fórmulas</a><a href="#exercicios">Exercícios</a><a href="#quiz">Quiz</a>
+<a href="#indices">Índices físicos</a><a href="#compactacao">Compactação</a><a href="#proctor">Ensaio de Proctor</a><a href="#permeabilidade">Permeabilidade</a><a href="#quimica1">Química 1</a><a href="#quimica2">Química 2</a><a href="#formulas">Fórmulas</a><a href="#exercicios">Exercícios</a><a href="#treino">Treino</a><a href="#quiz">Quiz</a>
 </div></nav>
 
 <section class="band" id="indices"><div class="in">
@@ -444,6 +455,12 @@ footer{color:var(--mut);font-size:14px}
 <div class="g2" id="ex"></div>
 </div></section>
 
+<section class="band" id="treino"><div class="in">
+<h2>Treino: 3 resolvidas e 3 para você em cada tópico</h2>
+<p class="lead">Leia as resolvidas à esquerda e faça as da direita no papel. Só depois clique em "Ver resposta".</p>
+<div id="tr"></div>
+</div></section>
+
 <section class="band" id="quiz"><div class="in">
 <h2>Quiz: 29 questões</h2>
 <p class="lead">Escolha uma alternativa; a correção e a explicação aparecem na hora.</p>
@@ -500,6 +517,44 @@ const IX=k=>{const M=k==='m',S=M?'M':'P';return [
 ['Grau de saturação','S<sub>r</sub>',fr('V<sub>w</sub>','V<sub>v</sub>')],
 [M?'Massa específica natural':'Peso específico natural',M?'ρ':'γ',fr(S,'V')]].map(x=>`<div><small>${x[0]}</small><span class="eq"><span>${x[1]}</span><span>=</span>${x[2]}</span>${x[3]?`<span class="note">${x[3]}</span>`:''}</div>`).join('')};
 document.getElementById('ixm').innerHTML=IX('m');document.getElementById('ixp').innerHTML=IX('p');
+
+const TR=[
+['Índices físicos',[
+['Uma amostra de 150 cm³ tem massa úmida de 285 g e, seca em estufa, 240 g. ρs = 2,65 g/cm³. Calcule w, ρ, ρd, e, n e Sr.','w = (285 − 240)/240 = <b>18,75%</b>. ρ = 285/150 = <b>1,90 g/cm³</b>. ρd = 240/150 = <b>1,60 g/cm³</b>. e = 2,65/1,60 − 1 = <b>0,66</b>. n = 0,66/1,66 = <b>40%</b>. Sr = 0,1875 × 2,65/0,66 = <b>76%</b>.'],
+['Um solo tem e = 0,80, ρs = 2,70 g/cm³ e w = 20%. Calcule ρd, Sr, ρ e γ.','ρd = 2,70/(1 + 0,80) = <b>1,50 g/cm³</b>. Sr = 0,20 × 2,70/0,80 = <b>67,5%</b>. ρ = 1,50 × 1,20 = <b>1,80 g/cm³</b>. γ = 1,80 × 10 = <b>18,0 kN/m³</b>.'],
+['Qual é a massa específica saturada de um solo com e = 0,60 e ρs = 2,68 g/cm³?','Truque: tome Vs = 1 cm³. Então Ms = 2,68 g, Vv = 0,60 cm³ (cheio de água, 0,60 g) e V = 1,60 cm³. ρsat = (2,68 + 0,60)/1,60 = <b>2,05 g/cm³</b>.']],[
+['Um anel de 100 cm³ contém 198 g de solo úmido; seco, 170 g. ρs = 2,70 g/cm³. Calcule w, ρd, e, n e Sr.','w = 28/170 = <b>16,5%</b>. ρd = 170/100 = <b>1,70 g/cm³</b>. e = 2,70/1,70 − 1 = <b>0,59</b>. n = 0,59/1,59 = <b>37%</b>. Sr = 0,165 × 2,70/0,59 = <b>76%</b>.'],
+['Um solo saturado (Sr = 100%) tem ρd = 1,55 g/cm³ e ρs = 2,68 g/cm³. Qual é a umidade?','e = 2,68/1,55 − 1 = 0,73. Com Sr = 1: w = Sr·e/ρs = 0,73/2,68 = <b>27,2%</b>.'],
+['Um solo tem ρ = 2,0 g/cm³ e w = 25%. Calcule γ, ρd em kg/m³ e γd.','γ = 2,0 × 10 = <b>20 kN/m³</b>. ρd = 2,0/1,25 = 1,6 g/cm³ = <b>1600 kg/m³</b>. γd = <b>16 kN/m³</b>.']]],
+['Compactação e Proctor',[
+['Cilindro de 1000 cm³ e 2400 g. Com solo compactado pesou 4300 g, e a umidade média foi 15%. Calcule ρ e ρd.','M = 4300 − 2400 = 1900 g. ρ = 1900/1000 = <b>1,90 g/cm³</b>. ρd = 1,90/1,15 = <b>1,65 g/cm³</b>.'],
+['Pontos do ensaio (w; ρd): 10%; 1,62 · 12%; 1,70 · 14%; 1,74 · 16%; 1,71 · 18%; 1,65. Ache w ót e ρd,máx e o Sr no ótimo (ρs = 2,70).','O maior ρd é o ótimo: <b>w ót ≈ 14%</b> e <b>ρd,máx ≈ 1,74 g/cm³</b>. e = 2,70/1,74 − 1 = 0,55. Sr = 0,14 × 2,70/0,55 = <b>69%</b>. Pontos de 10–14% estão no ramo seco; 16–18%, no úmido.'],
+['Se o Proctor Normal (583 kJ/m³) for feito com 5 camadas em vez de 3, quanto vale a energia e o que acontece com a curva?','A energia é proporcional ao número de camadas: 583 × 5/3 = <b>≈ 972 kJ/m³</b>. Com mais energia a curva sobe e vai para a esquerda: <b>ρd,máx maior e w ót menor</b>.']],[
+['Cápsula: solo + tara = 85,40 g; sólidos + tara = 77,10 g; tara = 25,10 g. Qual é a umidade?','Mw = 85,40 − 77,10 = 8,30 g. Ms = 77,10 − 25,10 = 52,00 g. w = 8,30/52,00 = <b>16,0%</b>.'],
+['Cilindro de 1000 cm³ e 2393 g; cilindro + solo = 4350 g; w = 17,5%. Calcule ρd.','M = 1957 g → ρ = 1,957 g/cm³ → ρd = 1,957/1,175 = <b>1,666 g/cm³</b>.'],
+['Calcule o ρd da curva de saturação (Sr = 100%) para w = 20% e ρs = 2,65. Um ponto com ρd = 1,80 g/cm³ nessa umidade é possível?','ρd = 2,65/(1 + 2,65 × 0,20) = 2,65/1,53 = <b>1,73 g/cm³</b>. <b>Não</b>: 1,80 fica acima da curva de 100%, o que exigiria Sr maior que 100%. Erro de ensaio ou de conta.']]],
+['Permeabilidade',[
+['Carga constante: passam 300 cm³ em 120 s; h = 40 cm; L = 20 cm; A = 50 cm². Calcule k.','Q = 300/120 = 2,5 cm³/s. i = 40/20 = 2. k = 2,5/(2 × 50) = <b>2,5 × 10⁻² cm/s</b>. Valor típico de areia.'],
+['Carga variável: a = 1,0 cm²; A = 40 cm²; L = 8 cm; o nível cai de 90 para 60 cm em 1800 s. Calcule k.','k = 2,3 × (1,0 × 8)/(40 × 1800) × log(90/60) = 2,3 × 1,11 × 10⁻⁴ × 0,176 = <b>4,5 × 10⁻⁵ cm/s</b>. Valor de solo fino.'],
+['Um ensaio a 15 °C deu k = 3,0 × 10⁻⁵ cm/s. Com μ15 = 1,139 e μ20 = 1,005 mPa·s, quanto vale k20?','k20 = 3,0 × 10⁻⁵ × 1,139/1,005 = <b>3,4 × 10⁻⁵ cm/s</b>. Água fria é mais viscosa, então o k a 20 °C sai maior.']],[
+['Carga constante: 750 cm³ em 90 s; h = 25 cm; L = 10 cm; A = 75 cm². Calcule k.','Q = 8,33 cm³/s. i = 2,5. k = 8,33/(2,5 × 75) = <b>4,4 × 10⁻² cm/s</b>.'],
+['Carga variável: a = 0,8 cm²; A = 60 cm²; L = 12 cm; de 120 para 80 cm em 1200 s. Calcule k.','k = 2,3 × (0,8 × 12)/(60 × 1200) × log 1,5 = 2,3 × 1,33 × 10⁻⁴ × 0,176 = <b>5,4 × 10⁻⁵ cm/s</b>.'],
+['a) Corrija para 20 °C um k30 = 2,0 × 10⁻⁴ cm/s (μ30 = 0,798 mPa·s). b) Qual a umidade volumétrica de um solo com ρd = 1,4 g/cm³ e w = 25%?','a) k20 = 2,0 × 10⁻⁴ × 0,798/1,005 = <b>1,6 × 10⁻⁴ cm/s</b>. b) θ = 1,4 × 0,25 = <b>0,35 cm³/cm³</b>.']]],
+['Química 1: pH, redox e matéria orgânica',[
+['Depois da calagem, o pH de um solo passou de 5,0 para 6,5. O que aconteceu com [H⁺]?','[H⁺] foi de 10⁻⁵ para 10⁻⁶˒⁵ mol/L. Caiu 10¹˒⁵ ≈ <b>31,6 vezes</b>.'],
+['Um horizonte B tem pH H₂O = 4,8 e pH KCl = 5,1. Interprete.','ΔpH = 5,1 − 4,8 = <b>+0,3</b>. Positivo → saldo de <b>cargas positivas</b> (CTA &gt; CTC): solo oxídico, muito intemperizado, pobre em MO, como o B de um Latossolo.'],
+['Laboratório: mᵢ = 40,00 g; após estufa mₑ = 34,00 g; após mufla mₘ = 32,30 g. Calcule w e MOS.','w = (40,00 − 34,00)/34,00 = <b>17,6%</b>. MOS = (34,00 − 32,30)/34,00 = <b>5,0%</b> = <b>50 g/kg</b>.']],[
+['Quantas vezes um solo de pH 4,0 tem mais H⁺ que um de pH 7,0?','10³ = <b>1000 vezes</b>.'],
+['Um arrozal é alagado e o O₂ acaba. Depois do nitrato, qual receptor de elétrons é usado, qual vem em seguida, e que gás aparece quando o Eh fica muito baixo?','Depois do NO₃⁻ vem o <b>Mn(IV)</b> (MnO₂ → Mn²⁺), depois o <b>Fe(III)</b>, depois o sulfato (H₂S). Com Eh muito baixo o CO₂ vira <b>metano (CH₄)</b>. O pH tende à neutralidade.'],
+['mᵢ = 60,00 g; mₑ = 50,00 g; mₘ = 48,00 g. Calcule w e MOS em % e em g/kg.','w = 10,00/50,00 = <b>20%</b>. MOS = 2,00/50,00 = <b>4,0%</b> = <b>40 g/kg</b>.']]],
+['Química 2: cargas, PCZ e CTC',[
+['Análise (cmolc/dm³): K 0,3; Ca 3,0; Mg 1,0; Na 0,1; Al 0,2; H + Al 3,6. Calcule SB, CTC efetiva, CTC total e V%.','SB = <b>4,4</b>. CTC efetiva = 4,4 + 0,2 = <b>4,6</b>. CTC total = 4,4 + 3,6 = <b>8,0</b>. V% = 100 × 4,4/8,0 = <b>55%</b>.'],
+['Num solo de pH 6,0, qual o sinal da carga de caulinita (PCZ 4,6), gibbsita (5,0), hematita (6,7) e goethita (7,8)? Quais retêm fosfato e nitrato?','pH &gt; PCZ → negativo: <b>caulinita e gibbsita (−)</b>. pH &lt; PCZ → positivo: <b>hematita e goethita (+)</b>. Ânions como fosfato e nitrato ficam nas positivas (CTA).'],
+['Com azul de metileno: 2,0 g de solo gastaram 20 mL (C = 0,00469 N). Calcule SE e CTC. Que argila isso sugere?','SE = 3,67 × 20/2,0 = <b>36,7 m²/g</b>. CTC = 20 × 0,00469 × 100/2,0 = <b>4,7 cmolc/kg</b>. CTC e área baixas: típico de <b>caulinita</b> (1–15 cmolc/kg; 25–40 m²/g).']],[
+['Análise (cmolc/dm³): K 0,15; Ca 1,2; Mg 0,4; Na 0,05; Al 1,0; H + Al 6,2. Calcule SB, CTC efetiva, CTC total e V%.','SB = <b>1,80</b>. CTC efetiva = <b>2,80</b>. CTC total = <b>8,00</b>. V% = <b>22,5%</b>: solo pobre em bases e com muito Al.'],
+['Num tetraedro, um Si⁴⁺ é trocado por Al³⁺. Que carga surge, de que tipo, em que argila, e ela muda com a calagem?','Carga <b>−1</b>, <b>permanente</b> (substituição isomórfica na gênese), típica de argilas <b>2:1</b>. <b>Não</b> muda com o pH, então a calagem não a altera.'],
+['1,5 g de solo gastaram 30 mL de azul de metileno (C = 0,00469 N). Calcule SE e CTC.','SE = 3,67 × 30/1,5 = <b>73,4 m²/g</b>. CTC = 30 × 0,00469 × 100/1,5 = <b>9,4 cmolc/kg</b>.']]]];
+document.getElementById('tr').innerHTML=TR.map(t=>`<h3>${t[0]}</h3><div class="tr"><div><h4>Resolvidas</h4>${t[1].map((q,i)=>`<div class="tq"><p><span class="tn">${i+1}.</span>${q[0]}</p><div class="sol">${q[1]}</div></div>`).join('')}</div><div><h4>Para você</h4>${t[2].map((q,i)=>`<div class="tq"><p><span class="tn">${i+4}.</span>${q[0]}</p><details><summary>Ver resposta</summary><div class="sol">${q[1]}</div></details></div>`).join('')}</div></div>`).join('');
 
 const ES=[['1,13',27,35,'0,9'],['1,26',13,44,'2,4'],['1,38',4,49,'4,1']];
 document.getElementById('estados').innerHTML='<div class="scroll"><table><thead><tr><th class="n">Densidade (g/cm³)</th><th>Poros: <span style="color:var(--water)">macro</span> e <span style="color:var(--clay)">micro</span></th><th class="n">Macro</th><th class="n">Micro</th><th class="n">RP (MPa)</th></tr></thead><tbody>'+ES.map(e=>`<tr><td class="n"><b>${e[0]}</b></td><td style="min-width:120px"><div style="display:flex;height:14px;border-radius:3px;overflow:hidden;background:var(--line)"><div style="width:${e[1]/70*100}%;background:var(--water)"></div><div style="width:${e[2]/70*100}%;background:var(--clay)"></div></div></td><td class="n">${e[1]}%</td><td class="n">${e[2]}%</td><td class="n"><b>${e[3]}</b></td></tr>`).join('')+'</tbody></table></div>';
